@@ -1,0 +1,104 @@
+/* DESIGN DER GANZEN LERNSEITE. Gilt für alle Fächer und Kapitel. */
+
+/* ---------- Farben ---------- */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12141c);--ink:light-dark(#14161f,#f1f2f6);--soft:light-dark(#565a68,#adb1c0);
+--line:light-dark(#d9dbe3,#363a49);--field:light-dark(#f3f3f5,#1d202b);
+--gut:light-dark(#1b7a3d,#5fcf86);--mittel:light-dark(#d97706,#f0a040);--schlecht:light-dark(#c62f2f,#f27d7d);
+--fach:#1f3fc4;
+--link:light-dark(var(--fach),color-mix(in srgb,var(--fach) 40%,white));
+--ton:color-mix(in srgb,var(--fach) 9%,var(--bg));--tonrand:color-mix(in srgb,var(--fach) 35%,var(--bg))}
+/* Fachfarben */
+[data-fach=vwl]{--fach:#1f3fc4}
+[data-fach=bwl]{--fach:#6b2fa0}
+[data-fach=recht]{--fach:#0f5f73}
+
+/* ---------- Grundlagen ---------- */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;margin:0;font-weight:750;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+h2{font-size:25px;line-height:1.2;margin:0 0 14px;font-weight:700}
+h3{font-size:18px;margin:0 0 10px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--mittel);outline-offset:3px}h1:focus{outline:0}
+section{padding-block:30px;border-top:1px solid var(--line)}section:first-child{border:0}
+.btn{font:inherit;font-weight:600;min-height:46px;padding:8px 20px;border-radius:23px;border:2px solid var(--fach);background:var(--fach);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.z{background:none;color:var(--link);border-color:var(--line)}
+.folgt{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--soft)}
+.klein{font-size:15px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th,thead td{border-bottom:2px solid var(--ink)}td{color:var(--soft)}
+
+/* ---------- Header und Ringe ---------- */
+header{background:var(--fach);color:#fff}header .w{padding-block:16px 30px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;margin-bottom:26px}.nav a,.nav span{color:#fff;padding:8px 0}
+.kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.kopf p{margin:0 0 6px}.kopf>div:first-child{flex:1}
+.naechste{display:inline-block;margin-top:16px;color:#fff}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+.ring{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--k) var(--p),light-dark(#d9dbe3,#4a4f61) 0);transition:--p .7s ease-out}
+.ring b{width:72px;height:72px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;align-content:center;font-size:21px;line-height:1.1}
+.ring small{font-size:14px;color:var(--gut)}
+.gesamt{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:26px}.gesamt>div{display:flex;align-items:center;gap:14px}
+.gesamt svg{width:88px;height:88px;flex:none}.gesamt circle{fill:none;stroke-width:11}
+.gesamt strong{display:block;font-size:18px}.gesamt span{display:block;font-size:15px;line-height:1.45}
+.aussen{color:#fff}.innen{color:#8df0b0}
+.sprung{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.sprung a{color:#fff;text-decoration:none;min-height:44px;min-width:54px;padding:0 10px;border:2px solid #ffffff80;border-radius:22px;display:grid;place-items:center;font-weight:600}
+.sprung a[aria-current]{background:#fff;color:var(--fach);border-color:#fff}
+
+/* ---------- Kacheln: Kapitel und Unterkapitel ---------- */
+.uk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;list-style:none;margin:0;padding:0}
+.uk a{display:flex;align-items:center;gap:16px;padding:8px;border-radius:60px;color:var(--ink);text-decoration:none}
+.uk a:hover{background:var(--field)}.uk strong{display:block;line-height:1.3;overflow-wrap:break-word;hyphens:auto}
+@media(max-width:560px){.uk a{flex-direction:column;gap:8px;text-align:center;border-radius:16px}.uk a>span:last-child{max-width:100%}.uk .ring{width:92px;height:92px}.uk .ring b{width:64px;height:64px;font-size:19px}}
+
+/* ---------- Runder Haken: Gelesen und Lernziele ---------- */
+.haken{position:relative;display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:40px;background:var(--ton);cursor:pointer;transition:background .35s;font-weight:600;margin-bottom:10px}
+.haken input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.haken svg{width:52px;height:52px;flex:none;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.haken .spur{stroke:var(--tonrand);fill:var(--bg)}.haken:hover .spur{stroke:var(--link)}
+.haken .zug{stroke:var(--gut);stroke-dasharray:100;stroke-dashoffset:100;opacity:0;transition:stroke-dashoffset .55s ease-out,opacity .1s}
+.haken .hk{stroke:var(--gut);stroke-dasharray:40;stroke-dashoffset:40;opacity:0;transition:stroke-dashoffset .3s .3s,opacity .1s .3s}
+.haken:has(:checked){background:light-dark(#e2f5e8,#17352a)}
+.haken:has(:checked) .zug,.haken:has(:checked) .hk{stroke-dashoffset:0;opacity:1}
+.haken:has(:checked) svg{transform:scale(1.08)}
+.haken:has(:focus-visible){outline:3px solid var(--mittel);outline-offset:3px}
+.gross{max-width:460px;font-size:20px}.gross svg{width:68px;height:68px}.gross small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.ziele{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 16px}
+
+/* ---------- Lernfragen ---------- */
+.frage{scroll-margin-top:12px;padding:20px 0;border-top:1px solid var(--line)}.frage:first-of-type{border:0}
+.fk{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;font-size:15px;color:var(--soft);margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--fach)}
+.ok{border-color:var(--gut)!important}.no{border-color:var(--schlecht)!important}
+.t-ok{color:var(--gut);font-weight:650}.t-no{color:var(--schlecht);font-weight:650}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:inherit;min-height:44px;padding:6px 16px;border-radius:22px;border:2px solid var(--link);background:var(--bg);color:var(--ink);cursor:grab;text-align:start}
+.chip[aria-pressed=true]{background:var(--fach);color:#fff}
+.paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;margin-bottom:8px}
+.ziel{font:inherit;color:inherit;min-height:50px;border:2px dashed var(--soft);border-radius:12px;background:var(--field);padding:6px 12px;text-align:start;cursor:pointer}.ziel.voll{border-style:solid}
+.luecke{line-height:2.6}.luecke input{font:inherit;width:9em;height:44px;padding:0 10px;border:2px solid var(--soft);border-radius:8px;background:var(--bg);color:inherit}
+.rueck{margin-top:12px}.rueck:empty{display:none}.rueck p{margin-bottom:6px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px}.feld+.knoepfe{margin-top:16px}
+.fuss{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* Marke neben der Frage: noch offen, richtig, noch nicht richtig */
+.marke{display:inline-flex;align-items:center;gap:7px;padding:3px 12px;border-radius:14px;border:2px solid var(--gut);font-weight:650;color:var(--gut)}
+.m-no{border-color:var(--schlecht);color:var(--schlecht)}
+.m-offen{border:2px dashed var(--mittel);background:color-mix(in srgb,var(--mittel) 15%,var(--bg));color:var(--ink)}
+.m-offen::before{content:"";width:11px;height:11px;border:2px solid var(--mittel);border-radius:50%}
+
+/* ---------- Praxisaufgaben ---------- */
+.praxis{padding:20px 0;border-top:1px solid var(--line)}
+.praxis.koepfchen{margin-top:10px;padding:20px;border:0;border-radius:16px;background:var(--ton)}
+.kopfzeile{display:flex;align-items:center;gap:12px;margin-bottom:12px}.kopfzeile h2,.kopfzeile h3{margin:0}
+.kopfbild{width:56px;height:56px;flex:none}@media(max-width:560px){.kopfbild{width:44px;height:44px}}.kopfform{fill:var(--link)}.blatt{fill:color-mix(in srgb,var(--link) 45%,var(--bg))}.zeile{fill:none;stroke:var(--bg);stroke-width:3.2;stroke-linecap:round}.birne{fill:#ffd23f}.fragezeichen{fill:none;stroke:#ffd23f;stroke-width:5;stroke-linecap:round}.strahl{fill:none;stroke:#ffd23f;stroke-width:2.2;stroke-linecap:round}
+.schloss{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.schloss label{flex-basis:100%;font-size:15px;color:var(--soft)}
+.schloss input{font:inherit;flex:1 1 200px;max-width:320px;height:46px;padding:0 14px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
